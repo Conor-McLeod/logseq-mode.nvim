@@ -1,5 +1,6 @@
 local Config = require("logseq_mode.config")
 local Formatter = require("logseq_mode.formatter")
+local Utils = require("logseq_mode.utils")
 
 local M = {}
 
@@ -52,7 +53,18 @@ end
 
 function M.daily_note()
 	local date = os.date("%Y_%m_%d")
-	local path = Config.options.logseq_dir .. "/journals/" .. date .. ".md"
+	local root = Config.options.logseq_dir
+
+	if not root or root == "" then
+		root = Utils.get_logseq_root(vim.api.nvim_buf_get_name(0))
+	end
+
+	if not root then
+		vim.notify("Logseq directory not configured and not in a Logseq project", vim.log.levels.ERROR)
+		return
+	end
+
+	local path = root .. "/journals/" .. date .. ".md"
 	vim.cmd("edit " .. path)
 end
 
@@ -87,7 +99,7 @@ function M.setup(opts)
 	-- Register Formatter if Conform is loaded
 	local has_conform, conform = pcall(require, "conform")
 	if has_conform then
-		conform.formatters.logseq_fixer = Formatter.get_config(Config.options.logseq_dir)
+		conform.formatters.logseq_fixer = Formatter.get_config()
 	end
 
 	-- FileType Autocommand
@@ -100,13 +112,8 @@ function M.setup(opts)
 			end
 
 			local bufname = ev.file
-			local logseq_dir = Config.options.logseq_dir
 
-			if not logseq_dir or type(logseq_dir) ~= "string" or not bufname or bufname == "" then
-				return
-			end
-
-			if bufname:find(logseq_dir, 1, true) then
+			if Utils.get_logseq_root(bufname) then
 				-- Set local options
 				vim.opt_local.foldmethod = "indent"
 				vim.opt_local.shiftwidth = 0 -- Use tabstop
@@ -180,14 +187,9 @@ function M.setup(opts)
 			end
 
 			local bufname = ev.file
-			local logseq_dir = Config.options.logseq_dir
-
-			if not logseq_dir or type(logseq_dir) ~= "string" or not bufname or bufname == "" then
-				return
-			end
 
 			-- Check if current buffer is in logseq dir
-			if bufname:find(logseq_dir, 1, true) then
+			if Utils.get_logseq_root(bufname) then
 				if Config.options.linespace and Config.options.linespace > 0 then
 					vim.opt.linespace = Config.options.linespace
 				end
