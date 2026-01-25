@@ -1,7 +1,6 @@
 local M = {}
 
 M.defaults = {
-	logseq_dir = vim.fn.expand("~/logseq-graph"),
 	-- Optional: Used for unified search if you have an obsidian vault too
 	obsidian_dir = vim.fn.expand("~/main-vault"),
 	-- Amount of extra space between lines (only works in GUI clients)

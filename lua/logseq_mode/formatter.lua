@@ -53,11 +53,11 @@ M.awk_script = [[
   }
 ]]
 
-function M.get_config(logseq_dir)
+function M.get_config()
 	return {
 		condition = function(self, ctx)
 			local bufname = vim.api.nvim_buf_get_name(ctx.buf)
-			return bufname:find(logseq_dir, 1, true) ~= nil
+			return require("logseq_mode.utils").get_logseq_root(bufname) ~= nil
 		end,
 		command = "awk",
 		args = { M.awk_script },
