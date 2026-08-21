@@ -1,3 +1,5 @@
+
+
 # logseq-mode.nvim
 
 A Neovim plugin for editing [Logseq](https://logseq.com/) graphs.
@@ -63,7 +65,7 @@ The plugin automatically sets buffer-local keymaps for Markdown files inside you
 | `<Tab>` | Indent current tree (Smart Indent) |
 | `<S-Tab>` | Unindent current tree |
 | `<CR>` (Insert) | Continue list (auto-bullet) |
-| `o` / `O` | New line with bullet |
+| `o` / `O` (Normal) | New line with bullet |
 | `<leader>zl` | Hoist block (Focus) |
 
 ### API
